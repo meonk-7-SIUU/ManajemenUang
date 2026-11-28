@@ -18,8 +18,10 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '21'
-      - uses: android-actions/setup-android@v3
-      - run: rm -f android/local.properties && sed -i 's/\r$//' android/gradlew && chmod +x android/gradlew
+      - run: |
+          rm -f android/local.properties
+          sed -i 's/\r$//' android/gradlew
+          chmod +x android/gradlew
       - run: cd android && ./gradlew assembleDebug --no-daemon --stacktrace
       - uses: actions/upload-artifact@v4
         with:
